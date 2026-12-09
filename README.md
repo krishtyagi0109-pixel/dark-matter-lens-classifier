@@ -93,10 +93,28 @@ The best checkpoint is selected by validation macro AUC (best at epoch 33).
 - Train and validation loss end close together (0.170 vs 0.186), so there is no sign of overfitting.
 - Validation loss was noisy during the high-learning-rate phase (spikes around epochs 12 and 16) while AUC kept improving. It settled as the learning rate decayed.
 
-Figures (in `outputs/`):
-- `roc_curves.png`: one-vs-rest ROC curves for the three classes
-- `confusion_matrix.png`
-- `training_curves.png`: loss and validation AUC per epoch
+## Outputs
+
+### ROC curves (one-vs-rest)
+
+<img width="919" height="817" alt="roc_curves" src="https://github.com/user-attachments/assets/ff7f5248-776a-481c-b3d2-43d13937a1ac" />
+
+
+Per-class AUC: `no` 0.991, `sphere` 0.982, `vort` 0.992. Macro AUC 0.988. All three curves hug the top-left corner. `sphere` is the lowest, matching the confusion matrix.
+
+### Confusion matrix
+
+<img width="725" height="586" alt="confusion_matrix" src="https://github.com/user-attachments/assets/dca5f64c-d7c9-479f-a281-6497466d43cb" />
+
+
+Evaluated on the validation set (2,500 images per class). The diagonal holds the correct predictions: 2462 (`no`), 2247 (`sphere`), 2329 (`vort`). The largest error is `sphere` predicted as `no` (168).
+
+### Training curves
+
+<img width="1474" height="586" alt="training_curves" src="https://github.com/user-attachments/assets/b43c0e84-f68e-4fe8-a31a-ea9af8f77500" />
+
+
+Left: train and validation loss. Right: validation macro AUC per epoch. Validation loss spikes during the high learning rate phase while AUC keeps rising, then both settle as the learning rate decays.
 
 ## Experiment log
 
@@ -120,7 +138,7 @@ The flips-only and final runs differ in both augmentation and training length (1
 ```
 .
 ├── README.md
-├── Gravitational_Lens_CNN.ipynb   # data, model, training, evaluation
+├── lens_classification.ipynb      # data, model, training, evaluation
 ├── requirements.txt
 └── outputs/
     ├── roc_curves.png
